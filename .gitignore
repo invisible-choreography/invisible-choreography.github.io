@@ -1,0 +1,13 @@
+# Publish only the files the live website needs (GitHub Pages serves this repo).
+# Development reports, QA, tools and docs stay local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/*.js
+!/assets/
+!/vendor/
+!/ASSET_CREDITS.md
+!/AUDIO_CREDITS.md
+.DS_Store

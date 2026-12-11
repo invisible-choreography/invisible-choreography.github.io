@@ -1,0 +1,101 @@
+{
+  "assets": [
+    {
+      "input": "07-697390__purpleaux__nyc-ambience.wav",
+      "output": "nyc-sidewalk.mp3",
+      "title": "NYC Ambience",
+      "author": "purpleaux",
+      "url": "https://freesound.org/people/purpleaux/sounds/697390/",
+      "duration": 71.0,
+      "gain_db": 0,
+      "use": "East 31st Street ambient bed",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_checked": "2026-12-09",
+      "source_sha256": "2c662ae3c4bf0e354a277fc33b39d4b5b1d1ac88e3502c79446757f5dedb8d1f",
+      "source_bytes": 20448044,
+      "packaged_bytes": 1089244,
+      "packaged_sha256": "d3891b6cb83262967090d95d31114a48e6923ca623234d6ee6e90f7aa5c3221b",
+      "packaged_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "68.048980"
+        }
+      },
+      "processing": "Preserved stereo; 1.5-second circular tail/head crossfade; optional gain as listed; 128-kbps MP3 at 44.1 kHz. No generated sound added."
+    },
+    {
+      "input": "08-759088__eyesplice__new-york-city-w-41-st.wav",
+      "output": "nyc-w41-street.mp3",
+      "title": "New York City W 41 St. at 8th Ave NYC 06:2024",
+      "author": "eyesplice",
+      "url": "https://freesound.org/people/eyesplice/sounds/759088/",
+      "duration": 33.366667,
+      "gain_db": -4.5,
+      "use": "Union Square / East 13th Street ambient bed",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_checked": "2026-12-09",
+      "source_sha256": "cc9694941439e293d564af642b51ce138d75b10c0f3d690dfb37e911fee6ed07",
+      "source_bytes": 9613484,
+      "packaged_bytes": 486965,
+      "packaged_sha256": "68f6aa0c5d0f89fa6bf23ab3b3199a1efb7a5212d07ae4b103c665b99d717a04",
+      "packaged_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "30.406531"
+        }
+      },
+      "processing": "Preserved stereo; 1.5-second circular tail/head crossfade; optional gain as listed; 128-kbps MP3 at 44.1 kHz. No generated sound added."
+    },
+    {
+      "input": "09-468914__timothyd4y__subway-platform.wav",
+      "output": "subway-platform.mp3",
+      "title": "Subway platform",
+      "author": "timothyd4y",
+      "url": "https://freesound.org/people/timothyd4y/sounds/468914/",
+      "duration": 73.508583,
+      "gain_db": 0,
+      "use": "Stations; quieter low-pass-filtered transit bed inside carriage",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_checked": "2026-12-09",
+      "source_sha256": "1815ac7775cd78939bc28f35b4c62404d1721d9ee1df6c99fe6eb0dc1dc081e5",
+      "source_bytes": 21284386,
+      "packaged_bytes": 1129368,
+      "packaged_sha256": "d97f079bd9538bb8d6418e62443b39e9534fc10f35234ca715bcac970d01921e",
+      "packaged_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "70.556735"
+        }
+      },
+      "processing": "Preserved stereo; 1.5-second circular tail/head crossfade; optional gain as listed; 128-kbps MP3 at 44.1 kHz. No generated sound added."
+    }
+  ],
+  "total_packaged_bytes": 2705577
+}

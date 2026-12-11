@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e2530">
+<title>Invisible Choreography — A New York Commute · Prototype 14.4 · VR Comfort</title>
+<link rel="stylesheet" href="style.css?v=14.4">
+<script src="vendor/aframe-1.7.1.min.js"></script>
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splash-art" aria-hidden="true"><div class="circle a"></div><div class="circle b"></div><div class="circle c"></div></div>
+  <div class="splash-inner">
+    <p class="mono eyebrow">PARIDHI AGARWAL / DESIGN STUDIO 3 / 2026</p>
+    <h1>INVISIBLE<br><em>CHOREOGRAPHY.</em></h1>
+    <p class="splash-lead">The city moves with you.</p>
+    <p class="splash-description">Walk inside reconstructed Manhattan street corridors and enclosed subway spaces. Observe four distinct animated commuters, cross marked intersections, and reveal the paths we create together through shared space.</p>
+    <div class="experience-settings"><div class="setting-title">DESKTOP DETAIL · VR COMFORT STARTS AUTOMATICALLY IN THE HEADSET</div>
+      <div class="setting-options">
+        <button type="button" data-detail="immersive" aria-pressed="false"><strong>IMMERSIVE DETAIL</strong><small>Richer surroundings on your computer</small></button>
+        <button type="button" data-detail="balanced" aria-pressed="true"><strong>BALANCED DETAIL</strong><small>Lighter graphics on your computer</small></button>
+      </div>
+    </div>
+    <button class="launch" id="startBtn">ENTER THE COMMUTE <span aria-hidden="true">→</span></button>
+    <div class="splash-foot">155 E 31ST ST <span>→</span> 33 ST (6) <span>→</span> UNION SQUARE <span>→</span> 25 E 13TH ST</div>
+  </div>
+</div>
+<div id="app" class="app" aria-label="Immersive virtual commute">
+ <a-scene id="worldScene" embedded loading-screen="enabled: false" renderer="antialias: auto; colorManagement: true; maxCanvasWidth: 1440; maxCanvasHeight: 1000; highRefreshRate: false; multiviewStereo: false; logarithmicDepthBuffer: false; foveationLevel: 1" background="color: #c8e1e9" fog="type: exponential; color: #a9cbd9; density: 0.002" vr-mode-ui="enabled: false" webxr="referenceSpaceType: local-floor; requiredFeatures: local-floor; optionalFeatures: bounded-floor">
+  <a-entity id="worldLights"><a-entity light="type: ambient; color: #fff5e2; intensity: 0.95"></a-entity><a-entity id="sunLight" position="-18 30 2" light="type: directional; color: #fff1d8; intensity: 1.25; castShadow: false"></a-entity></a-entity>
+  <a-sky id="sky" color="#b9d8e5"></a-sky>
+  <a-entity id="stageRoot"></a-entity>
+  <a-entity id="rig" position="-7.8 0 12">
+    <a-camera id="head" position="0 1.65 0" look-controls="pointerLockEnabled: false" wasd-controls="enabled: false" near="0.045" far="1100" camera="active: true">
+      <a-entity id="gaze" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 8" visible="false"></a-entity>
+    </a-camera>
+    <a-entity id="leftController"></a-entity>
+    <a-entity id="rightController"></a-entity>
+  </a-entity>
+ </a-scene>
+ <header class="brand" aria-label="Project header"><span class="brand-symbol">◎</span><span>INVISIBLE <strong>CHOREOGRAPHY</strong></span><span class="brand-divider">/</span><span>A NEW YORK CITY COMMUTE</span></header>
+ <aside class="hud" aria-label="Current scene">
+   <div class="topline"><span id="stageNumber">01 / 05</span><span class="location-pill" id="areaType">CITY</span></div>
+   <h2 id="stageName">East 31st Street</h2>
+   <p id="stageCaption">Move through the neighborhood toward the downtown 6.</p>
+   <div class="insight"><span>NOTICE</span><p id="observation">People respond to small changes in space.</p></div>
+   <div id="stageProgress" class="stage-progress" aria-label="Journey progress"></div>
+    <div class="marble-section"><span class="eyebrow-small">FOUR COMMUTERS / ONE SHARED SPACE</span>
+      <div class="marble-key"><i style="background:#ffa46c"></i><i style="background:#6cdcc3"></i><i style="background:#aeb6ff"></i><i style="background:#f8d78c"></i></div>
+      <span class="role-label" id="roleLabel">CLICK A COMMUTER TO OBSERVE</span>
+    </div>
+    <div class="influence"><span>YOUR IMPACT</span><strong id="influenceValue">0</strong><small>times commuters yielded to you</small></div>
+   <div class="hud-mini"><span id="assetStatus">Preparing models…</span><span id="fps" aria-label="Frame rate"></span></div>
+ </aside>
+ <aside class="route" aria-label="Commute map">
+   <div class="route-heading">A COMMUTE IN FIVE MOVEMENTS</div><canvas id="mapCanvas" class="journey-map" width="245" height="130" aria-label="Live overhead map of your movement and nearby commuters"></canvas>
+   <div class="route-stops" id="routeStops"></div>
+   <button id="meaningBtn" class="text-button" type="button">What do the paths mean? ↗</button>
+ </aside>
+ <div class="helper" id="helper">WASD — WALK · DRAG — LOOK · E — CONTINUE NEAR THE RING</div>
+ <nav class="controlbar" aria-label="Experience controls">
+   <div class="control-buttons">
+    <button id="previousBtn" title="Back to the previous location">← PREVIOUS</button>
+    <button id="trailBtn" aria-pressed="false">◎ REVEAL PATHS</button>
+    <button id="forecastBtn" aria-pressed="false">⌁ PREDICTED ROUTES</button>
+    <button id="followBtn" aria-pressed="false">◈ FOLLOW ROUTE</button>
+    <button id="interveneBtn" aria-pressed="false">◉ CREATE A BOTTLENECK</button>
+    <button id="qualityBtn" class="qualityBtn">◈ BALANCED DETAIL</button>
+    <button id="focusBtn" title="Hide panels for an unobstructed scene">▣ FOCUS VIEW</button>
+    <button id="soundBtn" aria-pressed="false">♫ SOUND OFF</button>
+    <button id="timeBtn" aria-pressed="false">☼ DAY MODE</button>
+    <button id="fullscreenBtn" title="Desktop fullscreen (preserves camera height)">⛶ FULLSCREEN</button>
+    <button id="enterVrBtn" hidden>ENTER VR</button>
+    <button id="helpBtn" title="Controls and the meaning of the paths">? HELP</button>
+    <button id="nextBtn" class="next">NEXT LOCATION →</button>
+   </div>
+   <div class="control-footer"><span id="pathLegend" hidden><i class="swatch real"></i> ACTUAL MOVEMENT &nbsp; <i class="swatch forecast"></i> IDEALIZED ROUTE</span><span id="vrHelp">Choose ENTER VR in your headset to step inside.</span></div>
+ </nav>
+ <div id="stageLoading" class="stage-loading" role="status" aria-live="polite" hidden><p id="stageLoadingText">Preparing the next location…</p><button id="stageRetry" hidden>RETRY THIS LOCATION</button></div>
+ <div id="performanceHint" class="performance-hint" role="status"></div><div id="toast" role="status" aria-live="polite"></div>
+</div>
+<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+ <div class="help-head"><div><span class="eyebrow-small">INVISIBLE CHOREOGRAPHY</span><h2 id="helpTitle">Move. Notice. Reveal.</h2></div><button id="closeHelpBtn" aria-label="Close help">✕</button></div>
+ <p class="help-intro">Four commuters share the city. Your movement becomes a fifth path.</p>
+ <div class="help-tabs" role="tablist" aria-label="Help topic"><button id="controlsTab" role="tab" aria-selected="true" aria-controls="controlsHelp">CONTROLS</button><button id="meaningTab" role="tab" aria-selected="false" aria-controls="meaningHelp">WHAT IT MEANS</button></div>
+ <section id="controlsHelp" role="tabpanel" aria-labelledby="controlsTab">
+  <h3>On your computer</h3><dl><dt>W / A / S / D</dt><dd>Walk and move sideways.</dd><dt>Drag the view</dt><dd>Look around.</dd><dt>Click a commuter</dt><dd>Read their movement role.</dd><dt>E, near the ring</dt><dd>Continue to the next location.</dd><dt>Next Location</dt><dd>Continue if the route is blocked.</dd></dl>
+  <h3>In Meta Quest VR</h3><dl><dt>Left thumbstick</dt><dd>Walk and move sideways.</dd><dt>Right thumbstick</dt><dd>Turn in comfortable 30° steps.</dd><dt>Trigger</dt><dd>Point to a commuter, ring, or menu option and select.</dd><dt>X / Y</dt><dd>X opens the journey menu. Y asks to continue to the next location.</dd><dt>A / B</dt><dd>A confirms. B cancels or closes.</dd></dl>
+  <p class="help-note">Enter VR starts the headset experience with automatic VR Comfort graphics. Your desktop detail choice is remembered for when you leave VR. After a menu or location change, release the left stick, then move again. Fullscreen enlarges the desktop view.</p>
+ </section>
+ <section id="meaningHelp" role="tabpanel" aria-labelledby="meaningTab" hidden>
+  <dl class="meaning-list"><dt>Four Commuters / One Shared Space</dt><dd>Four distinct movement habits meet in the same streets and carriage. Select a commuter to observe their role.</dd><dt>Your Impact</dt><dd>Counts separate moments when a commuter slows or yields because of your presence. Zero means no such event has been counted yet.</dd><dt>A Commute in Five Movements</dt><dd>Shows your journey from East 31st Street, through the subway, to Parsons East.</dd><dt>Reveal Paths</dt><dd>Solid colored lines trace where the simulated commuters actually moved. Your own route is shown in white in the final drawing.</dd><dt>Predicted Routes</dt><dd>Dashed lines show the planned route before encounters change it. They are a rule-based comparison, not a prediction of real people.</dd><dt>Follow Route</dt><dd>Shows directions to the next ring. You control walking and turning.</dd><dt>Create a Bottleneck</dt><dd>Increases the space commuters give you, making your effect on the flow easier to see. Release restores normal spacing.</dd><dt>Focus View</dt><dd>Hides the desktop panels. Help and the journey controls remain available.</dd></dl>
+ </section>
+ <button id="doneHelpBtn" class="help-done">BACK TO THE COMMUTE</button>
+</dialog>
+<dialog id="collectiveDialog" class="help-dialog collective-dialog" aria-labelledby="collectiveTitle">
+ <div class="help-head"><div><span class="eyebrow-small">A COMMUTE IN FIVE MOVEMENTS</span><h2 id="collectiveTitle">The paths we made together.</h2></div><button id="closeCollectiveBtn" aria-label="Close the collective drawing">✕</button></div>
+ <p class="help-intro">Four commuter paths, their planned routes, and your own movement in white.</p>
+ <canvas width="1024" height="512" aria-label="Collective movement drawing across the five locations"></canvas>
+ <div class="drawing-actions"><button id="saveCollectiveBtn" class="help-done">SAVE DRAWING AS PNG</button><button id="doneCollectiveBtn">BACK TO THE COMMUTE</button></div>
+</dialog>
+<button id="focusHelpBtn" hidden aria-label="Open help in focus view">? HELP</button>
+<div id="loadingFailure" class="failure" hidden>
+ <div><h2>Couldn't load the WebXR engine</h2><p>The 3D engine is included in this download. Serve the complete project folder, including vendor and assets, using a local web server or your HTTPS website. Reload the page after checking that all files were copied.</p><button onclick="location.reload()">RETRY</button></div>
+</div>
+<script src="assets.js?v=14.4"></script>
+<script src="crowd.js?v=14.4"></script>
+<script src="city.js?v=14.4"></script>
+<script src="audio.js?v=14.4"></script>
+<script src="vr-performance.js?v=14.4"></script>
+<script src="xr-controls.js?v=14.4"></script>
+<script src="street-entrance.js?v=14.4"></script>
+<script src="navigation.js?v=14.4"></script>
+<script src="locomotion.js?v=14.4"></script>
+<script src="app.js?v=14.4"></script>
+<script>setTimeout(()=>{if(!window.AFRAME)document.getElementById('loadingFailure').hidden=false},11000);</script>
+</body>
+</html>
